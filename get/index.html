@@ -80,11 +80,12 @@ a{color:var(--hot)}
 <script>
 // === EDIT ME: paste your hosted installer links here once you've built them ===
 const APP_URL = 'https://claude.ai/artifact/VsMiXnQtaejqdvBvEGN3bE';
+const REL = 'https://github.com/theherlevgamer3-afk/suraobd2/releases/download/v1.0.0';
 const DL = {
-  android: '',   // e.g. https://yoursite.com/SuraObd2.apk
-  mac:     '',   // e.g. https://github.com/you/suraobd2/releases/.../SuraObd2.dmg
-  windows: '',   // e.g. https://.../SuraObd2-Setup.exe
-  linux:   ''    // e.g. https://.../SuraObd2.AppImage
+  android: '',                                  // no .apk in v1.0.0 yet
+  mac:     REL + '/SuraObd2-1.0.0-arm64.dmg',   // Apple Silicon (M1/M2/M3)
+  windows: REL + '/SuraObd2.Setup.1.0.0.exe',
+  linux:   REL + '/SuraObd2-1.0.0.AppImage'
 };
 // =============================================================================
 
