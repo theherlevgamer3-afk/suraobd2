@@ -1,0 +1,33 @@
+{
+  "appId": "app.suraobd2",
+  "appName": "SuraObd2",
+  "webDir": "www",
+  "backgroundColor": "#101316",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https",
+    "cleartext": false,
+    "allowNavigation": [
+      "vpic.nhtsa.dot.gov",
+      "commons.wikimedia.org",
+      "*.wikimedia.org"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "plugins": {
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Scanning for adapters…",
+        "cancel": "Cancel",
+        "availableDevices": "Adapters found",
+        "noDeviceFound": "No adapter found"
+      }
+    }
+  }
+}

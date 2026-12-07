@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff5a1f">
+<title>Get SuraObd2</title>
+<meta name="description" content="Download and install SuraObd2 — the free OBD2 car scanner — on Android, iPhone, Mac, Windows, Linux, or straight from the web.">
+<style>
+:root{color-scheme:dark;--bg:#101316;--card:#1b1f23;--line:#2c3238;--ink:#eef1f3;--mut:#97a2ac;--hot:#ff5a1f;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px calc(60px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+header svg{width:52px;height:52px;flex:none}
+h1{font-size:28px;margin:0;letter-spacing:.01em}
+.sub{color:var(--mut);margin:2px 0 26px;font-size:16px}
+.reco{background:linear-gradient(135deg,#1f242a,#15181b);border:1px solid var(--line);border-top:3px solid var(--hot);border-radius:var(--radius);padding:18px 18px 20px;margin-bottom:28px}
+.reco .k{color:var(--hot);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.reco h2{margin:4px 0 6px;font-size:21px}
+.reco p{margin:0 0 14px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:8px;background:var(--hot);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.btn:active{transform:translateY(1px)}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;align-items:center;gap:10px}
+.card .ic{width:34px;height:34px;flex:none;color:var(--hot)}
+.card b{font-size:17px}
+.card .d{color:var(--mut);font-size:14px;flex:1}
+.card .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.card a,.card button.lk{font-size:14px;font-weight:700;color:var(--hot);text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#111;background:var(--hot);border-radius:999px;padding:2px 8px}
+.tag.free{background:#2fbf4a;color:#06240f}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--mut);font-size:14px}
+code{background:#0c0e10;padding:2px 6px;border-radius:4px;font-size:13px}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.donate{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:6px;background:#ffc439;color:#111;font-weight:700;text-decoration:none;font-size:14px}
+a{color:var(--hot)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="11" fill="#101316" stroke="#ff5a1f" stroke-width="2.5"/><path d="M12 31a13 13 0 1 1 24 0" fill="none" stroke="#ff5a1f" stroke-width="3.2" stroke-linecap="round"/><path d="M24 26l8-6" stroke="#ff5a1f" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="26" r="3.2" fill="#ff5a1f"/></svg>
+<div><h1>Get SuraObd2</h1></div>
+</header>
+<p class="sub">The free OBD2 / EOBD car scanner. Pick how you want it — <span class="tag free">free</span>, no account.</p>
+
+<div class="reco" id="reco" hidden>
+ <div class="k" id="recoK">Recommended for your device</div>
+ <h2 id="recoH">Install SuraObd2</h2>
+ <p id="recoP"></p>
+ <a class="btn" id="recoBtn" href="#">Install now</a>
+</div>
+
+<h3>All the ways to get it</h3>
+<div class="grid" id="grid"></div>
+
+<details>
+<summary>How the installers (.apk / .dmg / .exe) work</summary>
+<p>SuraObd2 is one web app wrapped for each platform. The direct installers are built from the projects in the source files and <b>hosted by you</b> (your site, GitHub Releases, Google Drive…). Once you have a hosted file, paste its link into the <code>DL</code> list near the top of this page's code and the buttons here become direct downloads.</p>
+<ul>
+<li><b>Android .apk</b> — build with the Capacitor project, host the file, share the link. Users allow "install unknown apps" once.</li>
+<li><b>macOS .dmg / Windows .exe</b> — build with the Electron project (<code>npm run dist:mac</code> / <code>dist:win</code>). Unsigned builds need one "Open anyway"; signing removes it.</li>
+<li><b>iPhone</b> — Apple allows no direct download link. Use <b>Add to Home Screen</b> (open in the free Bluefy browser for Bluetooth), or publish to the App Store / TestFlight.</li>
+</ul>
+</details>
+
+<footer>
+<span>Open the web app: <a id="appLink" href="#" target="_blank" rel="noopener">SuraObd2</a></span>
+<a class="donate" href="https://paypal.me/Suraobd2" target="_blank" rel="noopener">Donate</a>
+</footer>
+<p class="sub" style="margin-top:14px;font-size:13px">Diagnostic aid, not a substitute for a mechanic. Don't use while driving. Performance tools are for closed roads only.</p>
+</div>
+
+<script>
+// === EDIT ME: paste your hosted installer links here once you've built them ===
+const APP_URL = 'https://claude.ai/artifact/VsMiXnQtaejqdvBvEGN3bE';
+const DL = {
+  android: '',   // e.g. https://yoursite.com/SuraObd2.apk
+  mac:     '',   // e.g. https://github.com/you/suraobd2/releases/.../SuraObd2.dmg
+  windows: '',   // e.g. https://.../SuraObd2-Setup.exe
+  linux:   ''    // e.g. https://.../SuraObd2.AppImage
+};
+// =============================================================================
+
+document.getElementById('appLink').href = APP_URL;
+
+const ICON = {
+  web:'<path d="M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" fill="none" stroke="currentColor" stroke-width="2"/>',
+  android:'<path d="M5 9a7 7 0 0114 0v8H5zM8 4l-1-2M16 4l1-2M9 13h.01M15 13h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  apple:'<path d="M16 3c0 2-1.6 3.6-3.4 3.5C12.4 4.6 14.1 3 16 3zM19 17c-.7 1.6-1.6 3.2-3 3.2-1.2 0-1.6-.8-3-.8s-1.9.8-3 .8c-1.5 0-2.6-1.8-3.3-3.4C2.3 13 3.6 8.8 6.6 8.8c1.2 0 2.1.8 3 .8.8 0 2-.9 3.4-.8 1.2.1 2.6.6 3.4 2-2.5 1.6-2.1 4.9.6 6.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  windows:'<path d="M3 5l8-1v7H3zM13 3.7L21 3v9h-8zM3 13h8v6l-8-1zM13 13h8v8l-8-1z" fill="currentColor"/>',
+  linux:'<path d="M9 3c-2 2-1 6-2 8s-2 3-2 5 3 4 7 4 7-2 7-4-1-3-2-5-0-6-2-8a4 4 0 00-4 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+};
+const svg = p => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints>1);
+const isAndroid = /Android/.test(ua);
+const isMac = /Macintosh|Mac OS X/.test(ua) && !isIOS;
+const isWin = /Windows/.test(ua);
+const isLinux = /Linux/.test(ua) && !isAndroid;
+
+function dl(key, label){ return DL[key] ? '<a href="'+DL[key]+'" download>'+label+'</a>' : '<button class="lk" onclick="document.querySelector(\'details\').open=true;document.querySelector(\'details\').scrollIntoView({behavior:\'smooth\'})">How to get it</button>'; }
+
+const cards = [
+  {icon:ICON.web, name:'Install from the web', tag:'Works now', desc:'Open in the browser and tap Install (or Add to Home Screen). Its own icon, full-screen, offline. The quickest for everyone.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Open &amp; install →</a>'},
+  {icon:ICON.android, name:'Android', desc:'Install app from the browser, or download the .apk and install it directly (no Play Store needed).', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a>'+(DL.android?' · <a href="'+DL.android+'" download>Download .apk</a>':' · '+dl('android','Download .apk'))},
+  {icon:ICON.apple, name:'iPhone / iPad', desc:'Add to Home Screen. For a Bluetooth adapter, open in the free Bluefy browser. (Apple has no direct download link.)', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Open to install →</a>'},
+  {icon:ICON.apple, name:'macOS', desc:'Install from Chrome/Edge as an app, or download the .dmg installer.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a> · '+dl('mac','Download .dmg')},
+  {icon:ICON.windows, name:'Windows', desc:'Install from Chrome/Edge as an app, or download the .exe installer.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a> · '+dl('windows','Download .exe')},
+  {icon:ICON.linux, name:'Linux', desc:'Install from Chrome/Edge as an app, or download the AppImage.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a> · '+dl('linux','Download AppImage')}
+];
+
+document.getElementById('grid').innerHTML = cards.map(c =>
+  '<div class="card"><div class="top">'+svg(c.icon)+'<b>'+c.name+'</b>'+(c.tag?' <span class="tag free">'+c.tag+'</span>':'')+'</div><div class="d">'+c.desc+'</div><div class="act">'+c.act+'</div></div>'
+).join('');
+
+// Recommended block
+let reco;
+if (isAndroid) reco = {h:'SuraObd2 for Android', p:'Tap Install in your browser, or grab the .apk. Bluetooth adapters work.', href:APP_URL};
+else if (isIOS) reco = {h:'SuraObd2 for iPhone / iPad', p:'Open the app, then Share → Add to Home Screen. Use the free Bluefy browser to connect an adapter.', href:APP_URL};
+else if (isMac) reco = {h:'SuraObd2 for Mac', p:'Open in Chrome or Edge and click Install — it lands in Applications. Or download the .dmg. (Safari can’t do Bluetooth.)', href:DL.mac||APP_URL};
+else if (isWin) reco = {h:'SuraObd2 for Windows', p:'Install from Chrome or Edge, or download the .exe installer.', href:DL.windows||APP_URL};
+else if (isLinux) reco = {h:'SuraObd2 for Linux', p:'Install from your browser, or download the AppImage.', href:DL.linux||APP_URL};
+else reco = {h:'Install SuraObd2', p:'Open the app and install it from your browser.', href:APP_URL};
+
+document.getElementById('recoH').textContent = reco.h;
+document.getElementById('recoP').textContent = reco.p;
+const rb = document.getElementById('recoBtn');
+rb.href = reco.href; if (/^https?:/.test(reco.href)) rb.target='_blank';
+document.getElementById('reco').hidden = false;
+</script>
+</body>
+</html>

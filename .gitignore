@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+# build outputs
+desktop/app/
+desktop/build/
+desktop/dist/
+native/www/
+native/android/
+native/ios/
+native/dist/
+dist/
+# os / editor
+.DS_Store
+*.log
+npm-debug.log*
+# secrets / signing (never commit these)
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.cer
+.env
+.env.*
