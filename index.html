@@ -269,7 +269,10 @@ new MutationObserver(()=>{if(!_lblQ)_lblQ=requestAnimationFrame(_labelStack)}).o
 </section>
 
 <section class="view" id="v-tests">
-<h2>EU roadworthiness test readiness</h2><div id="smog"><div class="empty">Connect to see whether the car is ready for an emissions test.</div></div>
+<h2 id="motTitle">Roadworthiness test readiness</h2>
+<div class="row" style="align-items:center;gap:8px;margin:-2px 0 10px"><label for="motCountry" class="mut" style="font-size:14px">Your country</label><select id="motCountry" style="flex:0 1 260px"></select></div>
+<div id="motInfo" class="card" style="margin-bottom:14px"></div>
+<div id="smog"><div class="empty">Connect to see whether the car is ready for the inspection.</div></div>
 <h2 style="margin-top:28px">On-board monitor test results (Mode 06)</h2><p class="mut">The raw results of the engine computer's own self-tests (catalyst, O2 sensors, misfire counts per cylinder, EVAP and more) with their pass limits. These often show a problem before a fault code is set.</p>
 <button id="btn06">Read test results</button><div id="m06" style="margin-top:10px"></div>
 <h2 style="margin-top:28px">Diesel particulate filter (DPF)</h2><p class="mut">For diesel cars with a DPF. Reads filter temperature and regeneration state from standard OBD2, plus soot and distance since the last regeneration where the car reports them.</p>
@@ -670,7 +673,7 @@ $('#subtabs').innerHTML=GROUPS.map(([g,,it])=>it.map(([k,t])=>`<button role="tab
 function show(k){if(!TABS.some(t=>t[0]===k))k='home';const G=GROUPS.find(g=>g[2].some(x=>x[0]===k));lastIn[G[0]]=k;
  TABS.forEach(([x])=>{$('#v-'+x).classList.toggle('on',x===k);const b=$('#t-'+x);b.setAttribute('aria-selected',x===k);b.hidden=b.dataset.g!==G[0]});
  GROUPS.forEach(([g])=>$('#g-'+g).setAttribute('aria-selected',g===G[0]));$('#subtabs').hidden=G[2].length<2;
- if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);$('#ttl').textContent=k==='home'?'SuraObd2':TABS.find(t=>t[0]===k)[1].replace('Overview','Auto scan');$('#navBack').hidden=k==='home';if(k==='home')renderHome();if(k==='hudset')renderHudSet();scrollTo({top:0});if(k==='graph')drawGraph?.();if(k==='trip')renderTrip?.()}
+ if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);$('#ttl').textContent=k==='home'?'SuraObd2':TABS.find(t=>t[0]===k)[1].replace('Overview','Auto scan');$('#navBack').hidden=k==='home';if(k==='home')renderHome();if(k==='hudset')renderHudSet();if(k==='tests')renderMot?.();scrollTo({top:0});if(k==='graph')drawGraph?.();if(k==='trip')renderTrip?.()}
 function renderHome(){const el=$('#homeCar');if(!el)return;const n=S.codes?new Set([...S.codes.stored,...S.codes.pending,...S.codes.perm].map(c=>c.code)).size:0;const b=$('#codeBadge');b.hidden=!n;b.textContent=n;
  if(!S.conn){el.innerHTML=`<div><div class="k">No vehicle connected</div><div style="font-weight:700;font-size:20px">Plug in the adapter, turn the ignition on, then connect</div></div><div class="row" style="margin:0"><button class="pri" data-free data-go2="ble">Connect Bluetooth</button><button data-free data-go2="demo-s40">Try a demo car</button></div>${isApple()?`<div class="note" style="margin:10px 0 0">${isIOS()?'On iPhone and iPad, Safari and Chrome cannot use Bluetooth. Install the free <b>Bluefy</b> browser from the App Store and open this page in it to connect an adapter.':'On a Mac, Safari cannot use Bluetooth. Open this page in <b>Chrome</b> or <b>Edge</b> to connect an adapter.'} Demo mode works right here.</div>`:''}`;return}
  const vd=veh();el.innerHTML=`<div><div class="k">Connected vehicle</div><div style="font-weight:700;font-size:22px">${esc(vd.name||'Unknown vehicle')}${vd.year?' · '+vd.year:''}</div><div class="mut" style="font-family:monospace">${esc(S.vin||'VIN not reported')}</div></div><div class="row" style="margin:0"><span class="tag ${n?'hot':'ok'}">${n?n+' fault code'+(n>1?'s':''):'No fault codes'}</span><button class="pri" data-free data-tile="overview">Open auto scan</button></div>`}
@@ -821,7 +824,7 @@ $('#btnFF').onclick=async()=>{busy(true);let m2;try{
 
 /* ---------- settings & storage ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('obd.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('obd.'+k,JSON.stringify(v))}catch(e){}}};
-const CFG=Object.assign({units:'metric',fuel:'petrol',weight:1500,drive:'fwd',price:1.80,cur:'€',alerts:[[5,'>',110],[92,'>',130],[66,'<',12],[12,'>',6200]]},store.get('cfg',{}));
+const CFG=Object.assign({units:'metric',fuel:'petrol',weight:1500,drive:'fwd',price:1.80,cur:'€',country:'DK',alerts:[[5,'>',110],[92,'>',130],[66,'<',12],[12,'>',6200]]},store.get('cfg',{}));
 const saveCfg=()=>store.set('cfg',CFG);
 const IMP={'km/h':['mph',v=>v*0.621371],'km':['mi',v=>v*0.621371],'°C':['°F',v=>v*9/5+32],'kPa':['psi',v=>v*0.145038],'L/h':['gal/h',v=>v*0.264172],'L':['gal',v=>v*0.264172]};
 function conv(v,u,sys){if((sys||CFG.units)==='imperial'){if(u==='L/100km')return[v>0?235.215/v:0,'mpg'];if(IMP[u])return[IMP[u][1](v),IMP[u][0]]}return[v,u]}
@@ -1148,6 +1151,7 @@ function speak(t){try{const s=window.speechSynthesis;if(!s)return;const u=new Sp
 function renderAlerts(){$('#alList').innerHTML=CFG.alerts.length?`<table class="stack"><tbody>${CFG.alerts.map(([p,o,v],i)=>`<tr><td>${esc(PIDS[p]?.[0]||p)}</td><td>${o==='>'?'above':'below'} ${esc(v)} ${esc(PIDS[p]?.[1]||'')}</td><td><button data-free data-al="${i}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No alerts set.</div>'}
 $('#alList').onclick=e=>{const i=e.target.dataset.al;if(i==null)return;CFG.alerts.splice(+i,1);saveCfg();renderAlerts()};
 $('#alForm').onsubmit=e=>{e.preventDefault();CFG.alerts.push([+$('#alP').value,$('#alO').value,+$('#alV').value]);saveCfg();renderAlerts();$('#alV').value=''};
+$('#motCountry').onchange=e=>{CFG.country=e.target.value;saveCfg();renderMot();if(S.ready)renderSmog()};
 $('#sOnline').checked=CFG.online===true;$('#sOnline').onchange=e=>{CFG.online=e.target.checked;saveCfg()};
 $('#sVoice').checked=CFG.voice===true;$('#sVoice').onchange=e=>{CFG.voice=e.target.checked;saveCfg();if(CFG.voice)speak('Voice alarms on')};
 
@@ -1191,9 +1195,43 @@ $('#sCur').value=CFG.cur;$('#sCur').onchange=e=>{CFG.cur=e.target.value.slice(0,
 /* ---------- tests ---------- */
 /* Lowest Euro class a car of this model year will have: the year after the class became compulsory for all new EU registrations (a model year can start the year before). */
 function euroClass(y){if(!y)return null;const t=[[2022,'Euro 6d'],[2020,'Euro 6d-TEMP'],[2017,'Euro 6'],[2012,'Euro 5'],[2007,'Euro 4'],[2002,'Euro 3'],[1998,'Euro 2'],[1994,'Euro 1']];const r=t.find(([yr])=>y>=yr);return r?r[1]:'Older than Euro 1'}
-function renderSmog(){if(!S.ready)return;const av=S.ready.list.filter(x=>x.av),inc=av.filter(x=>!x.done);
+/* Periodic technical inspection ("MOT") by country. first = years to first test; then = schedule after that; eu = covered by EU Directive 2014/45 (lit engine warning light is a fail). Figures are a guide — confirm with the national body. Sources checked Dec 2026. */
+const EU_MIL='A lit engine warning light (MIL) is a fail point, and the test reads OBD readiness. Use the readiness check below before you go.';
+const MOT={
+ DK:{name:'Denmark',insp:'Syn',body:'approved syn stations (e.g. Applus+, FDM test)',first:4,then:'every 2 years',eu:1},
+ GB:{name:'United Kingdom',insp:'MOT',body:'DVSA-approved MOT centres (Northern Ireland: first test at 4 years)',first:3,then:'then every year',eu:1,note:'A lit engine warning light is a fail, and the MOT includes an emissions check. Use the readiness check below.'},
+ DE:{name:'Germany',insp:'Hauptuntersuchung (HU / TÜV)',body:'TÜV, DEKRA, GTÜ',first:3,then:'every 2 years',eu:1,note:'Includes the AU exhaust-gas test. A lit engine warning light is a fail. Use the readiness check below.'},
+ SE:{name:'Sweden',insp:'Kontrollbesiktning',body:'Besikta, Opus, Carspect',first:3,then:'every 2 years, then every 14 months from age 5',eu:1},
+ NO:{name:'Norway',insp:'EU-kontroll (PKK)',body:'Statens vegvesen approved stations',first:4,then:'every 2 years',eu:1,note:'A lit engine warning light is a fail point, and newer cars may have their recorded fuel use (OBFCM) read. Use the readiness check below.'},
+ NL:{name:'Netherlands',insp:'APK',body:'RDW-approved garages',first:4,then:'every 2 years, then yearly from age 8 (diesel/LPG: first at 3 years)',eu:1},
+ FR:{name:'France',insp:'Contrôle technique (CT)',body:'approved CT centres',first:4,then:'every 2 years',eu:1},
+ ES:{name:'Spain',insp:'ITV',body:'ITV stations',first:4,then:'every 2 years, then yearly from age 10',eu:1},
+ IT:{name:'Italy',insp:'Revisione',body:'MCTC / approved centres',first:4,then:'every 2 years',eu:1},
+ FI:{name:'Finland',insp:'Katsastus',body:'A-Katsastus and others',first:4,then:'every 2 years, then yearly from age 10',eu:1},
+ PL:{name:'Poland',insp:'Badanie techniczne',body:'SKP inspection stations',first:3,then:'every 2 years, then yearly from age 5',eu:1},
+ AT:{name:'Austria',insp:'§57a "Pickerl"',body:'approved workshops and ÖAMTC/ARBÖ',first:3,then:'every 2 years, then yearly from age 5',eu:1},
+ BE:{name:'Belgium',insp:'Autokeuring / Contrôle technique',body:'approved keuring centres',first:4,then:'then every year',eu:1},
+ IE:{name:'Ireland',insp:'NCT',body:'NCTS centres',first:4,then:'every 2 years, then yearly from age 10',eu:1},
+ CH:{name:'Switzerland',insp:'MFK (Motorfahrzeugkontrolle)',body:'cantonal Strassenverkehrsamt',first:5,then:'every 3 years, then every 2 years from age 8',eu:0,note:'A lit engine warning light and emissions faults are checked. Use the readiness check below.'},
+ PT:{name:'Portugal',insp:'Inspeção (IPO)',body:'approved IPO centres',first:4,then:'every 2 years, then yearly from age 8',eu:1},
+ CZ:{name:'Czechia',insp:'STK',body:'STK stations (+ emission SME)',first:4,then:'every 2 years',eu:1},
+ EU:{name:'Other EU / EEA country',insp:'periodic technical inspection',body:'your national inspection body',first:4,then:'typically every 2 years (varies by country)',eu:1},
+ US:{name:'United States',insp:'inspection / smog check',body:'your state DMV or an approved station',first:0,then:'varies by state — many states require an OBD2 emissions (smog) check, some none',eu:0,note:'Where an emissions/smog check applies, a lit check-engine light or not-ready monitors fail it. Use the readiness check below.'},
+ XX:{name:'Somewhere else',insp:'periodic inspection',body:'your local inspection authority',first:0,then:'varies by country',eu:0,note:'Most inspections fail a car with a lit engine warning light. Use the readiness check below.'}
+};
+const MOT_ORDER=['DK','GB','DE','SE','NO','NL','FR','ES','IT','FI','PL','AT','BE','IE','CH','PT','CZ','EU','US','XX'];
+function motData(){return MOT[CFG.country]||MOT.DK}
+function renderMot(){
+ const sel=$('#motCountry');if(sel&&!sel.options.length){sel.innerHTML=MOT_ORDER.map(c=>`<option value="${c}">${esc(MOT[c].name)}</option>`).join('')}
+ if(sel)sel.value=CFG.country;
+ const m=motData();
+ $('#motTitle').textContent=['MOT','Syn','APK','ITV','NCT','STK'].includes(m.insp)?`${m.insp} readiness`:`${m.name}: ${m.insp.replace(/\s*\(.*\)/,'')} readiness`;
+ const sched=m.first?`First test at <b>${m.first} years</b> old, ${esc(m.then)}.`:esc(m.then.charAt(0).toUpperCase()+m.then.slice(1))+'.';
+ $('#motInfo').innerHTML=`<div class="k">${esc(m.name)} — ${esc(m.insp)}</div><p style="margin:.4em 0">${sched}</p><p style="margin:.4em 0">${esc(m.note||EU_MIL)}</p><p class="tip" style="margin:.4em 0 0">Done at ${esc(m.body)}. ${m.eu?'Minimum test set by EU Directive 2014/45. ':''}Rules change — confirm the exact dates with your national body.</p>`;
+}
+function renderSmog(){if(!S.ready)return;const av=S.ready.list.filter(x=>x.av),inc=av.filter(x=>!x.done);const m=motData();const INSP=esc(m.insp.replace(/\s*\(.*\)/,''));
  let v,c;if(S.ready.mil){v='Will fail';c='bad'}else if(inc.length){v='Not ready yet';c=''}else{v='Ready';c='ok'}
- $('#smog').innerHTML=`<div class="card"><div class="big" style="color:${c==='bad'?'var(--hot)':c==='ok'?'var(--ok)':'var(--warn)'}">${v}</div><div class="tip">${S.ready.mil?'The engine warning light is on. That is a fail point in the EU roadworthiness test (Directive 2014/45/EU) for cars with EOBD.':inc.length?`Incomplete monitors: ${esc(inc.map(x=>x.n).join(', '))}. Testers that read EOBD (for example the German AU) may refuse a car with incomplete monitors. Drive normally for a few days, mixing town and motorway, to complete them.`:'All supported monitors are complete and the engine warning light is off.'} Each EU country runs its own test (MOT, TÜV/AU, Contrôle technique, Syn, Bilsyn and others), so local rules can be stricter.</div></div>`}
+ $('#smog').innerHTML=`<div class="card"><div class="big" style="color:${c==='bad'?'var(--hot)':c==='ok'?'var(--ok)':'var(--warn)'}">${v}${v==='Ready'?' for '+INSP:''}</div><div class="tip">${S.ready.mil?`The engine warning light is on. That is a fail point in the ${INSP} for cars with EOBD/OBD2.`:inc.length?`Incomplete monitors: ${esc(inc.map(x=>x.n).join(', '))}. Testers that read OBD (for example the German AU) may refuse a car with incomplete monitors. Drive normally for a few days, mixing town and motorway, to complete them.`:`All supported monitors are complete and the engine warning light is off, so the car should pass the ${INSP} OBD check.`} ${m.eu?'The minimum test is set by EU Directive 2014/45, but ':''}local rules can be stricter — confirm with your national body.</div></div>`}
 const MID={0x01:'O2 sensor B1S1',0x02:'O2 sensor B1S2',0x03:'O2 sensor B1S3',0x05:'O2 sensor B2S1',0x06:'O2 sensor B2S2',0x21:'Catalyst bank 1',0x22:'Catalyst bank 2',0x31:'EGR monitor bank 1',0x35:'VVT monitor bank 1',0x36:'VVT monitor bank 2',0x39:'EVAP (cap off)',0x3A:'EVAP 0.090" leak',0x3B:'EVAP 0.040" leak',0x3C:'EVAP 0.020" leak',0x3D:'Purge flow',0x41:'O2 heater B1S1',0x42:'O2 heater B1S2',0x45:'O2 heater B2S1',0x46:'O2 heater B2S2',0x61:'Heated catalyst bank 1',0x71:'Secondary air 1',0x81:'Fuel system bank 1',0x82:'Fuel system bank 2',0xA1:'Misfire, general',0xB0:'Particulate filter bank 1'};
 for(let i=1;i<=12;i++)MID[0xA1+i]='Misfire, cylinder '+i;
 const UAS={1:[1,0,''],2:[.1,0,''],3:[.01,0,''],4:[.001,0,''],5:[3.05e-5,0,''],6:[3.05e-4,0,''],7:[.25,0,'rpm'],8:[.01,0,'km/h'],9:[1,0,'km/h'],10:[.122,0,'mV'],11:[.001,0,'V'],12:[.01,0,'V'],13:[.00390625,0,'mA'],14:[.001,0,'A'],15:[.01,0,'A'],16:[1,0,'ms'],17:[100,0,'ms'],18:[1,0,'s'],19:[1,0,'mΩ'],20:[1,0,'Ω'],21:[1,0,'kΩ'],22:[.1,-40,'°C'],23:[.01,0,'kPa'],24:[.0117,0,'kPa'],25:[.079,0,'kPa'],26:[1,0,'kPa'],27:[10,0,'kPa'],28:[.01,0,'°'],29:[.5,0,'°'],30:[3.05e-5,0,'λ'],31:[.05,0,'A/F'],32:[.0039062,0,'ratio'],33:[1,0,'mHz'],34:[1,0,'Hz'],35:[1,0,'kHz'],36:[1,0,'counts'],37:[1,0,'km'],38:[.1,0,'mV/ms'],39:[.01,0,'g/s'],40:[1,0,'g/s'],41:[.25,0,'Pa/s'],42:[.001,0,'kg/h'],43:[1,0,'switches'],44:[.01,0,'g/cyl'],45:[.01,0,'mg/stroke'],47:[.01,0,'%'],48:[.001526,0,'%'],49:[.001,0,'L'],52:[1,0,'min'],53:[10,0,'ms'],
