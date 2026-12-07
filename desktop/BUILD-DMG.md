@@ -66,6 +66,32 @@ To remove that:
    Developer ID certificate is in the Keychain. (For Bluetooth, hardened runtime
    is on by default; the Info.plist Bluetooth string is already included.)
 
+## 4b. Signing & notarizing in GitHub Actions (automatic releases)
+
+The release workflow (`.github/workflows/release.yml`) already reads signing
+credentials from GitHub **repository secrets** and passes them to
+electron-builder + the `build/notarize.js` hook. **With no secrets set, builds
+stay unsigned and still work** — add the secrets and the next release is signed
+and notarized automatically, no code changes needed.
+
+Add these under **repo → Settings → Secrets and variables → Actions → New
+repository secret**:
+
+| Secret | What it is |
+| --- | --- |
+| `APPLE_ID` | your Apple account email |
+| `APPLE_APP_SPECIFIC_PASSWORD` | an app-specific password from appleid.apple.com → Sign-In and Security |
+| `APPLE_TEAM_ID` | your 10-character Developer Team ID (membership page) |
+| `MAC_CSC_LINK` | your *Developer ID Application* certificate exported as a `.p12`, then base64-encoded (`base64 -i cert.p12 \| pbcopy`) |
+| `MAC_CSC_KEY_PASSWORD` | the password you set when exporting that `.p12` |
+
+For a signed **Windows** `.exe`, add `WIN_CSC_LINK` (your code-signing
+certificate as base64 `.p12`) and `WIN_CSC_KEY_PASSWORD`. Linux AppImages are
+not signed this way and need nothing.
+
+After adding the secrets, cut a new release (e.g. tag `v1.0.1`) and the
+installers come out signed — no Gatekeeper or SmartScreen warnings.
+
 ## 5. Hosting the download
 
 Put the `.dmg` anywhere and share the link — your own site, GitHub Releases,

@@ -70,6 +70,21 @@ a{color:var(--hot)}
 </ul>
 </details>
 
+<details>
+<summary>⚠️ "SuraObd2 can't be opened" / "has malware"? Read this</summary>
+<p>This is a <b>false alarm from the operating system</b>, not a real virus. macOS and Windows warn about any app that isn't signed with a paid developer certificate — and this free build isn't signed yet. The file is exactly what was built from the public source code on GitHub, in GitHub's own build servers. Here's how to open it:</p>
+<p><b>macOS — "cannot be opened because Apple cannot check it" / "blocked":</b></p>
+<ol>
+<li>Drag <b>SuraObd2</b> into your Applications folder and try to open it once (it gets blocked — that's expected).</li>
+<li>Open <b>System Settings → Privacy &amp; Security</b>.</li>
+<li>Scroll down to <i>"SuraObd2 was blocked…"</i> and click <b>Open Anyway</b>, then confirm.</li>
+</ol>
+<p><b>macOS — "SuraObd2 is damaged and can't be opened":</b> open <b>Terminal</b> and run:</p>
+<pre style="white-space:pre-wrap"><code>xattr -dr com.apple.quarantine /Applications/SuraObd2.app</code></pre>
+<p><b>Windows — "Windows protected your PC" (SmartScreen):</b> click <b>More info → Run anyway</b>.</p>
+<p class="sub">The permanent fix is code-signing + notarization (an Apple Developer ID and a Windows certificate), after which these warnings disappear entirely.</p>
+</details>
+
 <footer>
 <span>Open the web app: <a id="appLink" href="#" target="_blank" rel="noopener">SuraObd2</a></span>
 <a class="donate" href="https://paypal.me/Suraobd2" target="_blank" rel="noopener">Donate</a>

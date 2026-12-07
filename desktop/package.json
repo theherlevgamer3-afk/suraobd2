@@ -16,10 +16,15 @@
     "productName": "SuraObd2",
     "files": ["main.js", "app/**/*"],
     "directories": { "output": "dist", "buildResources": "build" },
+    "afterSign": "build/notarize.js",
     "mac": {
       "category": "public.app-category.utilities",
       "target": ["dmg"],
       "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
       "extendInfo": {
         "NSBluetoothAlwaysUsageDescription": "SuraObd2 connects to your OBD2 Bluetooth adapter to read the car."
       }
@@ -29,6 +34,7 @@
     "linux": { "target": ["AppImage"], "category": "Utility", "icon": "build/icon.png" }
   },
   "devDependencies": {
+    "@electron/notarize": "^2.3.2",
     "electron": "^31.3.0",
     "electron-builder": "^24.13.3"
   }

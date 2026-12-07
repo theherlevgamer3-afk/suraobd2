@@ -39,6 +39,17 @@ jobs:
       - name: Build installer
         working-directory: desktop
         shell: bash
+        # Signing & notarization are automatic ONLY when the matching secrets
+        # exist. With no secrets the build is unsigned (as today); add the
+        # secrets listed in desktop/BUILD-DMG.md to get signed, notarized apps.
+        env:
+          # macOS notarization
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # Signing certificate, per-OS (base64-encoded .p12 + its password)
+          CSC_LINK: ${{ matrix.os == 'macos-latest' && secrets.MAC_CSC_LINK || (matrix.os == 'windows-latest' && secrets.WIN_CSC_LINK || '') }}
+          CSC_KEY_PASSWORD: ${{ matrix.os == 'macos-latest' && secrets.MAC_CSC_KEY_PASSWORD || (matrix.os == 'windows-latest' && secrets.WIN_CSC_KEY_PASSWORD || '') }}
         run: npm run ${{ matrix.script }}
       - name: Upload installer
         uses: actions/upload-artifact@v4
