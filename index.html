@@ -113,9 +113,9 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .rFoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#999;letter-spacing:.08em}.rFoot b{color:#fff}#hud #rLapBtn{margin-left:auto;background:#ffd400;color:#000;border:0;font:700 20px Oswald,sans-serif;letter-spacing:.15em;min-width:120px}
 @media(max-width:700px){.rMid{grid-template-columns:1fr 1fr;gap:6px}.rCol{gap:6px}.rGear{grid-column:1/-1;order:-1}.rGear b{font-size:22vh}.rBot{grid-template-columns:repeat(3,1fr);gap:6px}.rBox b{font-size:30px}.rBot .rBox b{font-size:24px}.rBox{padding:2px 8px}#hudRace{gap:6px}#hud #rLapBtn{flex:1 1 100%;min-height:52px}}
 #hudWarn{background:#ff3d3d;color:#000;font:700 min(5vw,24px) Oswald,sans-serif;padding:6px 16px;border-radius:6px;animation:hfl 1s steps(2) infinite}#hudWarn[hidden]{display:none}
-#hudBar{position:absolute;z-index:2;background:#000d;border-radius:10px;padding:8px;margin:0;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;justify-content:center;transition:opacity .4s}#hudCfg{z-index:3}#hud{padding-bottom:calc(80px + env(safe-area-inset-bottom))}#hud.idle #hudBar{opacity:0;pointer-events:none}#hud.idle{cursor:none}
+#hudBar{position:fixed;z-index:2;background:#000d;border-radius:10px;padding:8px;margin:0;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;justify-content:center;transition:opacity .4s}#hudCfg{z-index:3}#hud{padding-bottom:calc(80px + env(safe-area-inset-bottom))}#hud.idle #hudBar{opacity:0;pointer-events:none}#hud.idle{cursor:none}
 #hudBar .hn{font:700 16px Oswald,sans-serif;letter-spacing:.12em;margin-right:8px}#hud button{color:#ffb08a}
-#hudCfg{position:absolute;inset:auto 12px 64px 12px;margin:auto;max-width:560px;background:#141414;border:1px solid #333;border-radius:10px;padding:16px;color:#eee;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;max-height:calc(100vh - 100px);overflow:auto}#hudCfg[hidden]{display:none}
+#hudCfg{position:fixed;inset:auto 12px 64px 12px;margin:auto;max-width:560px;background:#141414;border:1px solid #333;border-radius:10px;padding:16px;color:#eee;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;max-height:calc(100vh - 100px);overflow:auto}#hudCfg[hidden]{display:none}
 #hudCfg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#aaa}#hudCfg .full{grid-column:1/-1}#hudCfg h3{margin:0;color:#fff}#hudCfg .sw{display:flex;gap:8px}#hudCfg .sw button{width:34px;height:34px;min-height:0;min-width:0;flex:none;border-radius:50%;padding:0;border:2px solid #444}#hudCfg .sw button[aria-pressed=true]{border-color:#fff}
 #hudCfg .chk{flex-direction:row;align-items:center;color:#ddd}
 /* Landscape phones (short height): the default HUD becomes a two-column layout —
@@ -134,6 +134,11 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
  /* Race dash: keep the compact mobile grid even though landscape is wide. */
  #hud[data-style=race] .rMid{grid-template-columns:1fr 1fr}#hud[data-style=race] .rGear{grid-column:1/-1;order:-1}#hud[data-style=race] .rGear b{font-size:30vh}
  #hud[data-style=race] .rBot{grid-template-columns:repeat(4,1fr)}
+ /* Compact, auto-hiding toolbar so it never sits on top of the readings. */
+ #hudBar{padding:5px 8px;gap:4px;bottom:calc(6px + env(safe-area-inset-bottom))}
+ #hudBar .hn{display:none}
+ #hudBar button{font-size:13px;padding:5px 9px;min-height:36px}
+ #hud{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
 }
 summary{cursor:pointer;padding:10px 0}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}.hero svg{width:100%;height:auto;display:block}

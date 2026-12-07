@@ -40,6 +40,11 @@ code{background:#0c0e10;padding:2px 6px;border-radius:4px;font-size:13px}
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .donate{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:6px;background:#ffc439;color:#111;font-weight:700;text-decoration:none;font-size:14px}
 a{color:var(--hot)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:4px 0 8px}
+.shot{position:relative;display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;text-decoration:none}
+.shot.wide{grid-column:1/-1}
+.shot img{display:block;width:100%;height:auto}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 </style>
 </head>
 <body>
@@ -59,6 +64,15 @@ a{color:var(--hot)}
  <h2 id="recoH">Install SuraObd2</h2>
  <p id="recoP"></p>
  <a class="btn" id="recoBtn" href="#">Install now</a>
+</div>
+
+<h3>See it</h3>
+<div class="shots">
+<a href="screens/hud-landscape.png" target="_blank" rel="noopener" class="shot wide"><img src="screens/hud-landscape.png" alt="GhostGlass HUD in landscape" loading="lazy"><span>GhostGlass HUD — landscape</span></a>
+<a href="screens/ghostglass.png" target="_blank" rel="noopener" class="shot"><img src="screens/ghostglass.png" alt="GhostGlass HUD" loading="lazy"><span>GhostGlass HUD</span></a>
+<a href="screens/race-dash.png" target="_blank" rel="noopener" class="shot"><img src="screens/race-dash.png" alt="Race dashboard" loading="lazy"><span>Race dashboard</span></a>
+<a href="screens/ghostglass-customize.png" target="_blank" rel="noopener" class="shot"><img src="screens/ghostglass-customize.png" alt="Customize the HUD" loading="lazy"><span>Customize the HUD</span></a>
+<a href="screens/dealer-tool.png" target="_blank" rel="noopener" class="shot"><img src="screens/dealer-tool.png" alt="Dealer tool" loading="lazy"><span>Dealer tool</span></a>
 </div>
 
 <h3>All the ways to get it</h3>
