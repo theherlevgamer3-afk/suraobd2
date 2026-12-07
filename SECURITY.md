@@ -62,33 +62,6 @@ this document lists exactly what is done and what you still need to do.
 - iOS `limitsNavigationsToAppBoundDomains: true`.
 - Android remote web-contents debugging disabled in release builds.
 
-## What YOU should do for distribution integrity
-
-These are the steps that stop a tampered or fake installer reaching your users.
-They mostly cost money or require accounts, so they're your call:
-
-1. **Publish SHA-256 checksums** for every installer on the GitHub Release.
-   This is free and lets anyone verify a download byte-for-byte. The release
-   workflow (see `BUILD-*.md`) can generate a `SHA256SUMS.txt` automatically.
-   Users verify with `shasum -a 256 SuraObd2.dmg` (Mac/Linux) or
-   `Get-FileHash SuraObd2-Setup.exe` (Windows).
-2. **Code-sign + notarize the macOS app** with an Apple Developer ID
-   (~$99/year). Without it, macOS Gatekeeper warns users the app is from an
-   "unidentified developer." Signing + notarization removes the warning and
-   proves the file is unmodified.
-3. **Code-sign the Windows .exe** with an Authenticode certificate. Without it,
-   SmartScreen warns on first run. An OV certificate is the cheaper option; an
-   EV certificate clears SmartScreen immediately.
-4. **Build only in CI, never hand-upload.** Building on GitHub Actions clean
-   runners (not a personal laptop) means no local malware can be baked into the
-   installer. Pin each Action to a commit SHA, grant the workflow
-   `contents: write` and nothing more.
-5. **Lock the supply chain.** Commit `package-lock.json`, run `npm audit` in
-   CI, and turn on Dependabot so a vulnerable Electron/Capacitor dependency is
-   flagged automatically.
-6. **Never ask users to disable their antivirus or Gatekeeper.** A legitimate,
-   signed app never needs that.
-
 ## What this app will never do
 
 It never reads files outside its own folder, never runs commands on your
