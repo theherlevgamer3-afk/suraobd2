@@ -99,12 +99,13 @@ a{color:var(--hot)}
 <script>
 // === EDIT ME: paste your hosted installer links here once you've built them ===
 const APP_URL = 'https://claude.ai/artifact/VsMiXnQtaejqdvBvEGN3bE';
-const REL = 'https://github.com/theherlevgamer3-afk/suraobd2/releases/download/v1.0.0';
+const REL = 'https://github.com/theherlevgamer3-afk/suraobd2/releases/download/v1.0.1';
 const DL = {
-  android: '',                                  // no .apk in v1.0.0 yet
-  mac:     REL + '/SuraObd2-1.0.0-arm64.dmg',   // Apple Silicon (M1/M2/M3)
-  windows: REL + '/SuraObd2.Setup.1.0.0.exe',
-  linux:   REL + '/SuraObd2-1.0.0.AppImage'
+  android:  REL + '/SuraObd2-debug.apk',
+  mac:      REL + '/SuraObd2-1.0.1-arm64.dmg',  // Apple Silicon (M1/M2/M3/M4)
+  macIntel: REL + '/SuraObd2-1.0.1-x64.dmg',    // Intel Macs
+  windows:  REL + '/SuraObd2.Setup.1.0.1.exe',
+  linux:    REL + '/SuraObd2-1.0.1.AppImage'
 };
 // =============================================================================
 
@@ -132,7 +133,7 @@ const cards = [
   {icon:ICON.web, name:'Install from the web', tag:'Works now', desc:'Open in the browser and tap Install (or Add to Home Screen). Its own icon, full-screen, offline. The quickest for everyone.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Open &amp; install →</a>'},
   {icon:ICON.android, name:'Android', desc:'Install app from the browser, or download the .apk and install it directly (no Play Store needed).', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a>'+(DL.android?' · <a href="'+DL.android+'" download>Download .apk</a>':' · '+dl('android','Download .apk'))},
   {icon:ICON.apple, name:'iPhone / iPad', desc:'Add to Home Screen. For a Bluetooth adapter, open in the free Bluefy browser. (Apple has no direct download link.)', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Open to install →</a>'},
-  {icon:ICON.apple, name:'macOS', desc:'Install from Chrome/Edge as an app, or download the .dmg installer.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a> · '+dl('mac','Download .dmg')},
+  {icon:ICON.apple, name:'macOS', desc:'Install from Chrome/Edge as an app, or download the .dmg installer. Pick your chip (Apple menu → About This Mac).', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a> · '+dl('mac','Apple Silicon .dmg')+' · '+dl('macIntel','Intel .dmg')},
   {icon:ICON.windows, name:'Windows', desc:'Install from Chrome/Edge as an app, or download the .exe installer.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a> · '+dl('windows','Download .exe')},
   {icon:ICON.linux, name:'Linux', desc:'Install from Chrome/Edge as an app, or download the AppImage.', act:'<a href="'+APP_URL+'" target="_blank" rel="noopener">Install from web</a> · '+dl('linux','Download AppImage')}
 ];

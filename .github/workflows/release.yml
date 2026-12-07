@@ -98,7 +98,9 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    needs: [desktop]
+    needs: [desktop, android]   # wait for the .apk too, so it lands in the release
+    # Still publish if Android fails (best-effort), as long as the desktop builds worked.
+    if: always() && needs.desktop.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Download all build artifacts
