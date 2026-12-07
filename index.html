@@ -118,6 +118,23 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 #hudCfg{position:absolute;inset:auto 12px 64px 12px;margin:auto;max-width:560px;background:#141414;border:1px solid #333;border-radius:10px;padding:16px;color:#eee;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;max-height:calc(100vh - 100px);overflow:auto}#hudCfg[hidden]{display:none}
 #hudCfg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#aaa}#hudCfg .full{grid-column:1/-1}#hudCfg h3{margin:0;color:#fff}#hudCfg .sw{display:flex;gap:8px}#hudCfg .sw button{width:34px;height:34px;min-height:0;min-width:0;flex:none;border-radius:50%;padding:0;border:2px solid #444}#hudCfg .sw button[aria-pressed=true]{border-color:#fff}
 #hudCfg .chk{flex-direction:row;align-items:center;color:#ddd}
+/* Landscape phones (short height): the default HUD becomes a two-column layout —
+   a big speed on the left, readings stacked on the right — so nothing overflows. */
+@media(orientation:landscape) and (max-height:560px){
+ #hud{gap:4px;padding:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ #hud[data-style=bar] #hudIn,#hud[data-style=big] #hudIn,#hud[data-style=minimal] #hudIn{display:grid;grid-template-columns:auto auto;grid-template-areas:'lbl side' 'spd side' 'unit side' 'gauge gauge';align-items:center;justify-items:center;column-gap:min(5vw,40px);row-gap:2px;width:min(100%,1000px)}
+ #hudLbl{grid-area:lbl;font-size:min(3.4vw,15px)}
+ #hudSpd{grid-area:spd;font-size:min(30vw,62vh);line-height:.9}
+ #hudU{grid-area:unit;font-size:min(4vw,20px)}
+ #hudGauge{grid-area:gauge;height:9px;margin:4px auto 0;width:min(90%,700px)}
+ #hudSide{grid-area:side;margin:0;flex-direction:column;gap:min(3vh,16px)}
+ #hudSide b{font-size:min(8vw,40px)}
+ #hud[data-style=minimal] #hudIn{grid-template-columns:auto;grid-template-areas:'lbl' 'spd' 'unit'}
+ #hudShift{width:min(96%,900px)}#hudShift i{height:9px}
+ /* Race dash: keep the compact mobile grid even though landscape is wide. */
+ #hud[data-style=race] .rMid{grid-template-columns:1fr 1fr}#hud[data-style=race] .rGear{grid-column:1/-1;order:-1}#hud[data-style=race] .rGear b{font-size:30vh}
+ #hud[data-style=race] .rBot{grid-template-columns:repeat(4,1fr)}
+}
 summary{cursor:pointer;padding:10px 0}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:12px}.hero svg{width:100%;height:auto;display:block}
 .car-b{fill:light-dark(#3a4148,#6b757e)}.car-w{fill:light-dark(#cfd6dc,#15181b)}.car-t{fill:#1b2a30}.car-r{fill:light-dark(#b8bfc5,#8a949c)}.car-s{fill:light-dark(#06222e,#000);opacity:.18}.car-l{fill:#ffd27a}.car-k{fill:var(--hot)}
