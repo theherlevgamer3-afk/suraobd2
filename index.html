@@ -37,8 +37,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:Oswald,sans-serif}
 h2{text-transform:uppercase;letter-spacing:.02em;font-size:23px;margin:0 0 12px}h3{text-transform:uppercase;letter-spacing:.09em;font-size:13px;margin:24px 0 10px;color:var(--mut);display:flex;align-items:center;gap:10px}h3::before{content:'';width:14px;height:2px;background:var(--hot);border-radius:2px;flex:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
-.strip{position:sticky;top:0;z-index:5;background:linear-gradient(#0e0f11,#0a0b0c);color:#eef1f3;padding:9px 0;border-bottom:1px solid var(--hot);box-shadow:0 2px 12px #0006}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px);padding-left:max(4vw,14px,env(safe-area-inset-left));padding-right:max(4vw,14px,env(safe-area-inset-right))}
+.strip{position:sticky;top:0;z-index:5;background:linear-gradient(#0e0f11,#0a0b0c);color:#eef1f3;padding:calc(9px + env(safe-area-inset-top)) 0 9px;border-bottom:1px solid var(--hot);box-shadow:0 2px 12px #0006}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dot{width:12px;height:12px;border-radius:50%;background:#8aa;flex:none}
 .dot.on{background:#4cc56e}.dot.busy{background:#ffb44d}
@@ -98,7 +98,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .gauge .gmm{font-size:12px;color:var(--mut);text-align:center;margin-top:3px;font-variant-numeric:tabular-nums;min-height:1.2em}.gauge.tap{cursor:pointer}.gauge.tap .gname::after{content:' ⇄';color:var(--hot);font-size:11px}.gauge .gname{text-align:center;font-size:13px}
 #gSvg{color:var(--ink)}#alert{font-size:14px;padding:4px 10px}#alert[hidden]{display:none}
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-#hud{--hc:#ff7a3d;position:fixed;inset:0;height:100dvh;z-index:30;background:#000;color:var(--hc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;user-select:none}#hud[hidden]{display:none}
+#hud{--hc:#ff7a3d;position:fixed;inset:0;height:100dvh;z-index:30;background:#000;color:var(--hc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));user-select:none}#hud[hidden]{display:none}
 #hudIn{text-align:center;font-family:Oswald,sans-serif;width:min(100%,900px);transition:filter .3s}#hud.mir #hudIn,#hud.mir #hudShift,#hud.mir #hudWarn{transform:scaleX(-1)}
 #hudLbl{font-size:min(5vw,20px);letter-spacing:.2em;text-transform:uppercase;opacity:.7}#hudSpd{font-size:min(34vw,48vh);font-weight:700;line-height:1;text-shadow:0 0 18px color-mix(in srgb,var(--hc) 45%,transparent)}#hudU{font-size:min(6vw,28px);opacity:.85}
 #hudGauge{height:12px;border:1px solid var(--hc);border-radius:6px;margin:12px auto 0;width:min(80%,600px);overflow:hidden}#hudGauge i{display:block;height:100%;width:0;background:var(--hc);transition:width .2s}
@@ -124,7 +124,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .rFoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#999;letter-spacing:.08em}.rFoot b{color:#fff}#hud #rLapBtn{margin-left:auto;background:#ffd400;color:#000;border:0;font:700 20px Oswald,sans-serif;letter-spacing:.15em;min-width:120px}
 @media(max-width:700px){.rMid{grid-template-columns:1fr 1fr;gap:6px}.rCol{gap:6px}.rGear{grid-column:1/-1;order:-1}.rGear b{font-size:22vh}.rBot{grid-template-columns:repeat(3,1fr);gap:6px}.rBox b{font-size:30px}.rBot .rBox b{font-size:24px}.rBox{padding:2px 8px}#hudRace{gap:6px}#hud #rLapBtn{flex:1 1 100%;min-height:52px}}
 #hudWarn{background:#ff3d3d;color:#000;font:700 min(5vw,24px) Oswald,sans-serif;padding:6px 16px;border-radius:6px;animation:hfl 1s steps(2) infinite}#hudWarn[hidden]{display:none}
-#hudBar{position:fixed;z-index:2;background:#000d;border-radius:10px;padding:8px;margin:0;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;justify-content:center;transition:opacity .4s}#hudCfg{z-index:3}#hud{padding-bottom:calc(80px + env(safe-area-inset-bottom))}#hud.idle #hudBar{opacity:0;pointer-events:none}#hud.idle{cursor:none}
+#hudBar{position:fixed;z-index:2;background:#000d;border-radius:10px;padding:8px;margin:0;bottom:calc(12px + env(safe-area-inset-bottom));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));justify-content:center;transition:opacity .4s}#hudCfg{z-index:3}#hud{padding-bottom:calc(80px + env(safe-area-inset-bottom))}#hud.idle #hudBar{opacity:0;pointer-events:none}#hud.idle{cursor:none}
 #hudBar .hn{font:700 16px Oswald,sans-serif;letter-spacing:.12em;margin-right:8px}#hud button{color:#ffb08a}
 #hudCfg{position:fixed;inset:auto 12px 64px 12px;margin:auto;max-width:560px;background:#141414;border:1px solid #333;border-radius:10px;padding:16px;color:#eee;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;max-height:calc(100vh - 100px);overflow:auto}#hudCfg[hidden]{display:none}
 #hudCfg label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#aaa}#hudCfg .full{grid-column:1/-1}#hudCfg h3{margin:0;color:#fff}#hudCfg .sw{display:flex;gap:8px}#hudCfg .sw button{width:34px;height:34px;min-height:0;min-width:0;flex:none;border-radius:50%;padding:0;border:2px solid #444}#hudCfg .sw button[aria-pressed=true]{border-color:#fff}
@@ -742,7 +742,7 @@ $('#btnConn').onclick=async()=>{
  t.onData=d=>elm.feed(d);t.onClose=()=>{if(S.conn){S.conn=false;status('Adapter disconnected','');refreshBtns()}};
  status('Connecting…','busy');
  try{S.name=await t.open();elm.t=t;await init();S.conn=true;refreshBtns();if(location.hash==='#home'||!location.hash)show('overview');await fullScan()}
- catch(e){elm.t=null;S.conn=false;let m=e.message||String(e);if(e.name==='SecurityError')m='The browser blocked Bluetooth/serial access in this embedded preview. Open the standalone OBD scanner file in Chrome or Edge to connect a real adapter; Demo works here.';if(e.name==='NotFoundError')m='No adapter chosen.';status(m,'');refreshBtns()}};
+ catch(e){elm.t=null;S.conn=false;let m=((e&&e.message)||String(e||'')||'').trim();if(e&&e.name==='SecurityError')m='The browser blocked Bluetooth/serial access in this embedded preview. Open the standalone OBD scanner file in Chrome or Edge to connect a real adapter; Demo works here.';else if(e&&e.name==='NotFoundError')m='No adapter chosen. Press Connect and pick your ELM327 adapter from the list.';else if(!m||m.length<4||/^[-\d.\s]+$/.test(m))m=via==='serial'?'Couldn\'t open the adapter. Check the cable and that the ignition is on, then try again.':'Couldn\'t connect to the adapter. Make sure Bluetooth is on and the adapter is plugged into the car with the ignition on, then press Connect and choose it from the list.';status(m,'');refreshBtns()}};
 async function disconnect(){liveOn=false;try{await elm.t?.close()}catch(e){}elm.t=null;S.conn=false;status('Not connected','');refreshBtns()}
 function refreshBtns(){setTimeout(()=>renderHome?.(),0);document.body.classList.toggle('on',S.conn);S.noMulti=false;$('#btnConn').textContent=S.conn?'Disconnect':'Connect';$('#via').disabled=$('#proto').disabled=S.conn;busy(false);$('#btnLive').disabled=!S.conn;$('#btnLogCopy').disabled=false}
 
