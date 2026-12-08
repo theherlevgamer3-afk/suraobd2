@@ -81,6 +81,17 @@ td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 #log .tx{color:#ff9a6b}
 dialog{border:0;border-radius:4px;padding:20px;max-width:440px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0009}
+#tut{position:fixed;inset:0;z-index:40;background:#000b;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto}
+#tut[hidden]{display:none}
+.tutcard{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;padding:22px 20px;position:relative;margin:auto}
+.tutclose{position:absolute;top:10px;right:10px;width:34px;height:34px;min-height:0;min-width:0;border-radius:50%;padding:0;font-size:18px;line-height:1}
+.tutcard h2{margin:0 6px 6px 0;padding-right:36px}
+.tutstep{display:flex;gap:12px;margin:16px 0;align-items:flex-start}
+.tutnum{flex:none;width:30px;height:30px;border-radius:50%;background:var(--hot);color:var(--onhot);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tutstep h4{margin:0 0 3px;font-size:16px}
+.tutstep .tp{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+.tutcard .note{margin:14px 0 0}
+.tutcard .row{margin-top:18px;position:sticky;bottom:-18px;background:var(--card);padding:12px 0 2px}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .gauges .card{padding:10px 10px 12px}.gauge svg{width:100%;height:auto;display:block}.gauge .trk,.gauge .val{fill:none;stroke-width:14;stroke-linecap:round}.gauge .trk{stroke:var(--line)}.gauge .val{stroke:var(--hot)}
 .gv{font:700 34px Oswald,sans-serif;fill:var(--ink);text-anchor:middle}.gu{font:13px Barlow,sans-serif;fill:var(--mut);text-anchor:middle}.ax{font:12px Barlow,sans-serif;fill:var(--mut)}
@@ -214,7 +225,7 @@ new MutationObserver(()=>{if(!_lblQ)_lblQ=requestAnimationFrame(_labelStack)}).o
 <div id="ovEmpty" class="card welcome">
 <h2>Scan your car in three steps</h2>
 <ol class="steps"><li><b>Plug in the adapter.</b> The OBD2 socket is under the dashboard on the driver's side, near the pedals, sometimes behind a small cover.</li><li><b>Turn the ignition on.</b> Key in position II, or start the engine.</li><li><b>Press Connect</b> and pick your adapter from the list that appears.</li></ol>
-<div class="row"><button class="pri" data-free data-go="ble">Bluetooth LE adapter</button><button data-free data-go="serial">USB cable or classic Bluetooth</button></div>
+<div class="row"><button class="pri" data-free data-go="ble">Bluetooth LE adapter</button><button data-free data-go="serial">USB cable or classic Bluetooth</button><button data-free data-tut>How to connect, step by step</button></div>
 <details class="more" style="margin:6px 0 2px"><summary>Which one do I use?</summary>
 <p class="tip" style="margin:8px 0 0"><b>Bluetooth LE</b> (left button, no cable) — for modern <b>BLE</b> ELM327 adapters (Vgate iCar Pro BLE, OBDLink CX, Veepeak BLE). Uses Web Bluetooth, so it needs Chrome/Edge on Android, Windows, Mac or Linux, or the free <b>Bluefy</b> browser on iPhone/iPad.</p>
 <p class="tip" style="margin:6px 0 0"><b>USB cable or classic Bluetooth</b> (right button) — the <b>non-Web-Bluetooth</b> route, for USB ELM327 cables and older <b>classic (non-BLE) Bluetooth</b> adapters. First pair the Bluetooth adapter in your computer's own Bluetooth settings (or plug in the USB cable), then press this button and pick the serial/COM port. The app auto-detects the baud rate. Works on desktop Chrome/Edge (Windows, Mac, Linux); phones can't open a serial port.</p>
@@ -386,6 +397,7 @@ new MutationObserver(()=>{if(!_lblQ)_lblQ=requestAnimationFrame(_labelStack)}).o
 <label class="chk full"><input type="checkbox" id="hcWarn"> Flash my alerts on the display</label>
 <div class="row full"><button class="pri" id="hcDone">Done</button><button id="hcReset">Reset to default</button><button id="hcLaps">Reset laps and peaks</button><button id="hcAll" class="pri">All HUD settings</button></div></div></div>
 <dialog id="dlg"><h2 id="dlgT"></h2><p id="dlgB"></p><div class="row"><button id="dlgNo">Cancel</button><button class="pri" id="dlgYes">Continue</button></div></dialog>
+<div id="tut" hidden><div class="tutcard"><button class="tutclose" id="tutX" aria-label="Close tutorial">✕</button><div id="tutBody"></div></div></div>
 
 <script>
 {
@@ -677,7 +689,7 @@ function show(k){if(!TABS.some(t=>t[0]===k))k='home';const G=GROUPS.find(g=>g[2]
  GROUPS.forEach(([g])=>$('#g-'+g).setAttribute('aria-selected',g===G[0]));$('#subtabs').hidden=G[2].length<2;
  if(location.hash.slice(1)!==k)history.replaceState(null,'','#'+k);$('#ttl').textContent=k==='home'?'SuraObd2':TABS.find(t=>t[0]===k)[1].replace('Overview','Auto scan');$('#navBack').hidden=k==='home';if(k==='home')renderHome();if(k==='hudset')renderHudSet();if(k==='tests')renderMot?.();scrollTo({top:0});if(k==='graph')drawGraph?.();if(k==='trip')renderTrip?.()}
 function renderHome(){const el=$('#homeCar');if(!el)return;const n=S.codes?new Set([...S.codes.stored,...S.codes.pending,...S.codes.perm].map(c=>c.code)).size:0;const b=$('#codeBadge');b.hidden=!n;b.textContent=n;
- if(!S.conn){el.innerHTML=`<div><div class="k">No vehicle connected</div><div style="font-weight:700;font-size:20px">Plug in the adapter, turn the ignition on, then press <span style="color:var(--hot)">Connect</span> at the top</div></div><div class="row" style="margin:0"><button data-free data-go2="demo-s40">Try a demo car</button></div>${isApple()?`<div class="note" style="margin:10px 0 0">${isIOS()?'On iPhone and iPad, Safari and Chrome cannot use Bluetooth. Install the free <b>Bluefy</b> browser from the App Store and open this page in it to connect an adapter.':'On a Mac, Safari cannot use Bluetooth. Open this page in <b>Chrome</b> or <b>Edge</b> to connect an adapter.'} Demo mode works right here.</div>`:''}`;return}
+ if(!S.conn){el.innerHTML=`<div><div class="k">No vehicle connected</div><div style="font-weight:700;font-size:20px">Plug in the adapter, turn the ignition on, then press <span style="color:var(--hot)">Connect</span> at the top</div></div><div class="row" style="margin:0"><button class="pri" data-free data-tut>How to connect</button><button data-free data-go2="demo-s40">Try a demo car</button></div>${isApple()?`<div class="note" style="margin:10px 0 0">${isIOS()?'On iPhone and iPad, Safari and Chrome cannot use Bluetooth. Install the free <b>Bluefy</b> browser from the App Store and open this page in it to connect an adapter.':'On a Mac, Safari cannot use Bluetooth. Open this page in <b>Chrome</b> or <b>Edge</b> to connect an adapter.'} Demo mode works right here.</div>`:''}`;return}
  const vd=veh();el.innerHTML=`<div><div class="k">Connected vehicle</div><div style="font-weight:700;font-size:22px">${esc(vd.name||'Unknown vehicle')}${vd.year?' · '+vd.year:''}</div><div class="mut" style="font-family:monospace">${esc(S.vin||'VIN not reported')}</div></div><div class="row" style="margin:0"><span class="tag ${n?'hot':'ok'}">${n?n+' fault code'+(n>1?'s':''):'No fault codes'}</span><button class="pri" data-free data-tile="overview">Open auto scan</button></div>`}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tile]');if(t){if(t.dataset.tile==='hud'){openHud();return}show(t.dataset.tile==='hist'?'tools':t.dataset.tile);if(t.dataset.tile==='hist')setTimeout(()=>$('#hist').scrollIntoView(),50);return}
  const g=e.target.closest('[data-go2]');if(g){$('#via').value=g.dataset.go2;$('#btnConn').click()}});
@@ -696,6 +708,34 @@ function ask(t,b){return new Promise(res=>{const d=$('#dlg');$('#dlgT').textCont
 function isIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
 function isApple(){return isIOS()||/Macintosh|Mac OS X/.test(navigator.userAgent)}
 function bleHelp(){if(isIOS())return'iPhone and iPad can run SuraObd2, but Safari and Chrome there have no Web Bluetooth. Install the free Bluefy browser from the App Store, open this page in it, and connect your adapter. Demo mode works in any browser.';if(isApple())return'Safari has no Web Bluetooth. On your Mac, open this page in Chrome or Edge to connect an adapter. Demo mode works in any browser.';return'This browser has no Web Bluetooth. Use Chrome or Edge on Android, Windows, macOS, Linux or ChromeOS. On iPhone or iPad, use the free Bluefy browser. Demo mode works anywhere.'}
+/* Step-by-step connect tutorial overlay. */
+function openTut(){
+ const ios=isIOS(),mac=isApple()&&!ios;
+ const browserLine=ios?'Open this page in the free <b>Bluefy</b> browser (App Store). On iPhone and iPad, Safari and Chrome cannot use Bluetooth.':mac?'Open this page in <b>Chrome</b> or <b>Edge</b>. On a Mac, Safari cannot use Bluetooth.':'Use <b>Chrome</b> or <b>Edge</b> (Android, Windows, Mac, Linux or ChromeOS). Most other browsers cannot use Bluetooth.';
+ const steps=[
+  ['Get a Bluetooth adapter','You need a cheap <b>ELM327 Bluetooth LE (BLE)</b> adapter — for example a Vgate iCar Pro BLE, OBDLink CX or Veepeak BLE. (Have a USB cable or an older classic-Bluetooth adapter instead? See the note at the bottom.)'],
+  ['Find the OBD2 port','It is usually <b>under the dashboard on the driver\'s side</b>, near the pedals, sometimes behind a small cover. Push the adapter in firmly until it seats.'],
+  ['Turn the ignition on','Turn the key to position <b>II</b> (the dashboard lights come on) or start the engine. A light on the adapter should come on.'],
+  ['Open SuraObd2 in the right browser',browserLine],
+  ['Press Connect','Tap the <b>Connect</b> button at the very top of the app. Your browser shows a list of nearby Bluetooth devices.'],
+  ['Pick your adapter','Choose it from the list — the name usually looks like <b>OBDII</b>, <b>OBD</b>, <b>ELM327</b>, <b>Vgate</b> or <b>Veepeak</b>. Allow pairing if asked (most adapters need no PIN; if one is asked, try <b>1234</b> or <b>0000</b>). SuraObd2 then detects the protocol and scans your car automatically.']
+ ];
+ $('#tutBody').innerHTML=`<h2>How to connect, step by step</h2>
+  <p class="mut" style="margin:0 0 4px;font-size:14px">Follow these once and SuraObd2 remembers your adapter next time.</p>
+  ${steps.map((s,i)=>`<div class="tutstep"><div class="tutnum">${i+1}</div><div><h4>${s[0]}</h4><p class="tp">${s[1]}</p></div></div>`).join('')}
+  <div class="note"><b>Not connecting?</b> Check the ignition is on, that only one adapter is powered nearby, and that no other app or phone is already paired to it (unpair it there first). Unplug and replug the adapter to reset it. Cheap clones can be slow — give it a few seconds.</div>
+  <div class="note"><b>USB cable or classic (non-BLE) Bluetooth adapter?</b> First pair it in your computer\'s own Bluetooth settings (or plug in the USB cable), then change the connection menu at the top from <b>Bluetooth LE</b> to <b>USB or classic Bluetooth</b> and press Connect. This works on desktop Chrome or Edge only. <b>Wi-Fi adapters are not supported.</b></div>
+  <div class="row"><button class="pri" data-free id="tutConnect">Connect now</button><button data-free id="tutDemo">Try a demo instead</button><button data-free id="tutClose2">Close</button></div>`;
+ $('#tut').hidden=false;
+ $('#tutConnect').onclick=()=>{closeTut();$('#via').value='ble';$('#btnConn').click()};
+ $('#tutDemo').onclick=()=>{closeTut();$('#via').value='demo-xc90';$('#btnConn').click()};
+ $('#tutClose2').onclick=closeTut;
+}
+function closeTut(){$('#tut').hidden=true}
+$('#tutX').onclick=closeTut;
+$('#tut').addEventListener('click',e=>{if(e.target.id==='tut')closeTut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tut').hidden)closeTut()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-tut]')){e.preventDefault();openTut()}});
 $('#btnConn').onclick=async()=>{
  if(S.conn){await disconnect();return}
  const via=$('#via').value;const t=via==='ble'?(hasNativeBLE()?new NativeBleT():new BleT()):via==='serial'?new SerialT():new DemoT(via.slice(5));GAUGES[2]=t.p&&!t.p.turbo?[0x11,0,100]:['boost',-80,150];
