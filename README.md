@@ -8,21 +8,25 @@ SuraObd2 is free for everyone. If it saves you a trip to the garage, you can sup
 
 ## Screenshots
 
+| Home screen | Auto scan |
+|---|---|
+| ![Home screen](screens/home.png) | ![Auto scan report](screens/autoscan.png) |
+
+| Fault codes in plain English | Live gauges |
+|---|---|
+| ![Fault codes explained](screens/codes.png) | ![Live data gauges](screens/live.png) |
+
+| Health tests & country rules | Dealer tool |
+|---|---|
+| ![Health tests and inspection rules](screens/tests.png) | ![Dealer tool](screens/dealer-tool.png) |
+
 **GhostGlass HUD — landscape**
 
 ![GhostGlass HUD in landscape](screens/hud-landscape.png)
 
-| GhostGlass HUD | Race dashboard |
-|---|---|
-| ![GhostGlass HUD](screens/ghostglass.png) | ![Race dashboard](screens/race-dash.png) |
+**GhostGlass HUD — portrait**
 
-| Customize the HUD | HUD settings |
-|---|---|
-| ![Customize the HUD](screens/ghostglass-customize.png) | ![HUD settings](screens/hud-settings.png) |
-
-| Dealer tool | EU readiness & rules |
-|---|---|
-| ![Dealer tool](screens/dealer-tool.png) | ![EU rules](screens/eu-rules.png) |
+![GhostGlass HUD](screens/ghostglass.png)
 
 ---
 
