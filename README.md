@@ -16,9 +16,13 @@ SuraObd2 is free for everyone. If it saves you a trip to the garage, you can sup
 |---|---|
 | ![Fault codes explained](screens/codes.png) | ![Live data gauges](screens/live.png) |
 
-| Health tests & country rules | Dealer tool |
+| Health tests & country rules | Service functions |
 |---|---|
-| ![Health tests and inspection rules](screens/tests.png) | ![Dealer tool](screens/dealer-tool.png) |
+| ![Health tests and inspection rules](screens/tests.png) | ![Service functions](screens/service.png) |
+
+| Dealer tool | |
+|---|---|
+| ![Dealer tool](screens/dealer-tool.png) | |
 
 **GhostGlass HUD — landscape**
 
