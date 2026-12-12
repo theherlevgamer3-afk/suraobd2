@@ -412,7 +412,7 @@ const logEl=$('#log');const logLines=[];
 function log(t,dir){logLines.push((dir==='tx'?'> ':'')+t);const d=document.createElement('div');if(dir==='tx')d.className='tx';d.textContent=(dir==='tx'?'> ':'')+t;logEl.append(d);if(logEl.childElementCount>1500)logEl.firstChild.remove();logEl.scrollTop=logEl.scrollHeight}
 
 /* ---------- transports ---------- */
-const BLE_SERVICES=[0xfff0,0xffe0,0x18f0,0xffb0,0xfe00,'e7810a71-73ae-499d-8c15-faa9aef0c3f2','0000fff0-0000-1000-8000-00805f9b34fb'];
+const BLE_SERVICES=[0xfff0,0xffe0,0x18f0,0xffb0,0xfe00,0xff00,0xffd0,0xfd00,'e7810a71-73ae-499d-8c15-faa9aef0c3f2','0000fff0-0000-1000-8000-00805f9b34fb','6e400001-b5a3-f393-e0a9-e50e24dcca9e','0000ffe0-0000-1000-8000-00805f9b34fb'];
 class BleT{
  async open(){
   if(!navigator.bluetooth)throw new Error(bleHelp());

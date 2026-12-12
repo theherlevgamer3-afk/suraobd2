@@ -34,7 +34,7 @@ SuraObd2 is free for everyone. If it saves you a trip to the garage, you can sup
 
 | | |
 |---|---|
-| **Adapter** | Any ELM327 adapter with **Bluetooth Low Energy** (BLE), or a USB / classic Bluetooth serial adapter |
+| **Adapter** | Any ELM327 adapter with **Bluetooth Low Energy** (BLE) — including **Bluetooth 4.x / 5.x** dongles such as the Sparco, Vgate and generic blue ELM327 clones — or a USB / classic Bluetooth serial adapter |
 | **Browser** | **Chrome** or **Edge** on Android, Windows, macOS, Linux or ChromeOS. On **iPhone/iPad** use the free **[Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055)** browser (Safari and Chrome on iOS can't use Bluetooth). On a **Mac**, Safari can't use Bluetooth either, so use Chrome or Edge. **Demo mode works in any browser, Safari included.** |
 | **Car** | Petrol cars from **2001** and diesel cars from **2004** in the EU (EOBD), or any car from **1996** in the US (OBD2) |
 
